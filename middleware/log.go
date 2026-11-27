@@ -16,7 +16,7 @@ func CORS(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
 		switch origin {
-		case "http://localhost:3000", "http://127.0.0.1:3000":
+		case "http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5173", "http://127.0.0.1:5173":
 			w.Header().Set("Access-Control-Allow-Origin", origin)
 		}
 
